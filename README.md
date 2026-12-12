@@ -33,3 +33,9 @@ plane's radar position once it takes off.
 ```
 npm test
 ```
+
+## Deploying
+
+Netlify builds `main` on every push. On the free plan a private repo may have
+only one Git contributor, so a commit by anyone Netlify doesn't recognize
+fails with "unrecognized Git contributor".
