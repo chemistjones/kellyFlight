@@ -1,7 +1,7 @@
-# The page is plain files in site/; nothing to build.
+# The page is plain files in site/. The build only makes phone-sized copies of trip-photos/ in site/photos/.
 [build]
   publish = "site"
-  command = "echo no build step"
+  command = "npm run build:photos"
 
 [functions]
   directory = "netlify/functions"

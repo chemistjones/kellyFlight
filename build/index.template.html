@@ -17,7 +17,7 @@
   @media (prefers-reduced-motion: reduce){
     .heart,.heart.rest{animation:soft 2.2s ease-in-out infinite}
     @keyframes soft{0%,100%{transform:scale(1);opacity:.96}30%{transform:scale(1.01);opacity:1}}
-    #plane .bob,#plane .scarf,#plane .trick,#plane .wing{animation:none!important}
+    #plane .bob,#plane .scarf,#plane .trick,#plane .wing,#plane .bw,#photos.arrive{animation:none!important}
   }
   .heart svg{position:absolute;inset:0;width:100%;height:100%}
   .count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12%;text-align:center}
@@ -76,6 +76,14 @@
   #plane .t-weave{animation:weave .9s ease-in-out 3}
   #plane .t-flap .wing{transform-box:fill-box;transform-origin:center;animation:wingflap .28s ease-in-out 6}
   #plane .t-wag{animation:wag .45s ease-in-out 3}
+  #plane .birdwings{display:none}
+  #plane .t-bird .birdwings{display:inline}
+  #plane .t-bird .wing{opacity:0}
+  #plane .t-bird{animation:birdbob .34s ease-in-out 6}
+  #plane .t-bird .bw{animation:birdflap .34s ease-in-out 6}
+  #plane .t-bird .bw.far{animation-delay:-.05s}
+  @keyframes birdflap{0%,100%{transform:rotate(-12deg) scaleY(1)}50%{transform:rotate(14deg) scaleY(-.95)}}
+  @keyframes birdbob{0%,100%{transform:translateY(0)}45%{transform:translateY(5px)}75%{transform:translateY(-7px)}}
   #plane .t-hop{animation:hop .7s ease-in-out 2}
   @keyframes roll{0%,100%{transform:scaleY(1)}25%{transform:translateY(-3px) scaleY(0)}50%{transform:translateY(-5px) scaleY(-1)}75%{transform:translateY(-3px) scaleY(0)}}
   @keyframes loop{0%{transform:rotate(0)}100%{transform:rotate(-360deg)}}
@@ -104,6 +112,22 @@
   .pop .bar{height:6px;border-radius:3px;background:#d9c08a;margin:4px 0 2px;overflow:hidden}
   .pop .bar i{display:block;height:100%;background:#c1121f}
   .mapcard svg.map{cursor:zoom-in}
+  #photos{cursor:pointer;outline:none}
+  #photos.arrive{animation:arrive 1.4s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:center}
+  @keyframes arrive{0%{opacity:0;transform:translateY(-40px) scale(.4) rotate(-25deg)}100%{opacity:1;transform:none}}
+  #photos:focus-visible .front{stroke:#c1121f;stroke-width:2.5}
+  .gal{position:fixed;inset:0;z-index:60;background:rgba(26,16,7,.96);color:#f4e6c4;display:flex;flex-direction:column;font:14px/1.4 Georgia,"Times New Roman",serif;touch-action:pan-y}
+  .gal .gtop{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px}
+  .gal .gcount{font-size:13px;opacity:.8;letter-spacing:.06em}
+  .gal button{width:44px;height:44px;border-radius:22px;border:2px solid #6b4a1f;background:#f4e6c4;color:#3b2a14;font:24px/1 Georgia,serif;cursor:pointer}
+  .gal .gstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px;user-select:none;-webkit-user-select:none}
+  .gal img{max-width:100%;max-height:100%;object-fit:contain;border:6px solid #efe6d2;border-bottom-width:22px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#efe6d2;-webkit-user-drag:none}
+  .gal .gnav{position:absolute;top:50%;transform:translateY(-50%);opacity:.85}
+  .gal .gprev{left:calc(8px + env(safe-area-inset-left,0px))}.gal .gnext{right:calc(8px + env(safe-area-inset-right,0px))}
+  .gal .gcap{text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));min-height:3.2em}
+  .gal .gc{display:block;font-size:16px;font-style:italic}
+  .gal .gt{display:block;font-size:12px;opacity:.7;margin-top:2px}
+  .gal .gempty{max-width:300px;text-align:center;opacity:.85}
   #plane{cursor:pointer}
   #plane:focus{outline:none}
   #plane:focus .hit,#plane:hover .hit{stroke:#c1121f;stroke-width:2;stroke-dasharray:3 4}
@@ -176,6 +200,22 @@
       <g id="leglabels" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#7a1f1f"></g>
       <circle id="truedot" r="5" fill="#111" stroke="#f3e3bd" stroke-width="1.5" display="none"/>
       <g id="cities"></g>
+      <g id="photos" tabindex="0" role="button" aria-label="Trip photos" display="none" transform="translate(272,404)">
+        <circle r="56" fill="transparent"/>
+        <g transform="rotate(-14)"><rect x="-31" y="-38" width="62" height="74" rx="2" fill="#e4d8bd" stroke="#6b4a1f" stroke-width="1"/></g>
+        <g transform="rotate(9)">
+          <rect class="front" x="-31" y="-38" width="62" height="74" rx="2" fill="#f4ecd8" stroke="#6b4a1f" stroke-width="1.2"/>
+          <clipPath id="snapclip"><rect x="-25" y="-32" width="50" height="50"/></clipPath>
+          <g clip-path="url(#snapclip)">
+            <rect x="-25" y="-32" width="50" height="50" fill="#9fb3a8"/>
+            <circle cx="10" cy="-18" r="7" fill="#f1c27a"/>
+            <path d="M-25,8 L-10,-8 L2,4 L12,-4 L25,8 L25,18 L-25,18Z" fill="#5d7a52"/>
+            <image id="snapimg" x="-25" y="-32" width="50" height="50" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+          <rect x="-12" y="-44" width="24" height="10" fill="#e9d9a6" opacity=".85" transform="rotate(-6)"/>
+        </g>
+        <text y="58" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic" fill="#3b2a14" stroke="#f3e3bd" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Trip photos</text>
+      </g>
       <g id="plane" class="parked" tabindex="0" role="button" aria-label="Flight details">
         <circle class="hit" r="30" fill="transparent" stroke="none"/>
         <g class="trick"><g class="bob">
@@ -186,7 +226,9 @@
             <line x1="22" y1="9" x2="22" y2="26" stroke="#4a2410" stroke-width="1.6"/>
             <line x1="46" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width="1.6"/>
             <line x1="22" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width=".7"/>
+            <g class="birdwings" transform="translate(30,17)"><path class="bw far" d="M0,0 C-2,-10 -8,-22 -18,-34 C-14,-35 -12,-33 -11,-31 C-10,-35 -7,-36 -4,-34 C-4,-31 -3,-29 -1,-28 C0,-32 3,-32 5,-30 C4,-21 4,-10 6,0Z" fill="#d9c9a6" stroke="#4a2410" stroke-width="1"/></g>
             <path d="M6,20 C6,15 12,14 20,15 L54,16 C60,16 63,18 63,21 C63,24 60,26 54,26 L20,27 C12,28 7,26 6,23Z" fill="#e9dcc0" stroke="#4a2410" stroke-width="1.2"/>
+            <g class="birdwings" transform="translate(36,18)"><path class="bw" d="M0,0 C-2,-10 -8,-22 -18,-34 C-14,-35 -12,-33 -11,-31 C-10,-35 -7,-36 -4,-34 C-4,-31 -3,-29 -1,-28 C0,-32 3,-32 5,-30 C4,-21 4,-10 6,0Z" fill="#fbf4e4" stroke="#4a2410" stroke-width="1.2"/><path class="bw" d="M-3,-6 C-5,-14 -9,-20 -13,-26 M1,-8 C0,-15 -1,-20 -2,-25" fill="none" stroke="#b89a6a" stroke-width=".8"/></g>
             <path d="M2,12 L10,12 L13,20 L4,21Z" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
             <circle cx="33" cy="12" r="4.5" fill="#f1c9a0" stroke="#4a2410" stroke-width="1"/>
             <path d="M28.5,11 C29,6 37,6 37.5,11Z" fill="#6b4a1f"/>
@@ -368,12 +410,16 @@
     const plane = document.getElementById("plane");
     plane.setAttribute("transform", "translate(" + pos.x.toFixed(1) + "," + (pos.y + lift).toFixed(1) + ") rotate(" + ang.toFixed(1) + ") scale(1.35)");
     plane.setAttribute("class", pr.mode === "air" ? "flying" : "parked");
+    // Trip photos come out once the flight home has taken off (and stay out). The demo follows its own clock.
+    const away = pr.leg > 0 || pr.mode !== "ground";
+    photosOut = demo ? away : (photosOut || away);
+    showPhotos();
     const hint = document.getElementById("maphint");
     const where = pr.mode === "home" ? "Home in Phoenix" : pr.mode === "ground" ? "On the ground in " + a.name :
       "Flying " + leg.label + " to " + b.name + (!pr.live ? " · position estimated from the schedule" :
         pr.fixAge === null ? " · position estimated from the flight times" :
         pr.fixAge <= 10 * 60e3 ? " · live" : " · estimated, last seen " + ago(pr.fixAge) + " ago");
-    hint.textContent = (demo ? "Demo · " : "") + where + (fsEl ? "" : " · tap a city, the plane, or the map to zoom");
+    hint.textContent = (demo ? "Demo · " : "") + where + (fsEl ? "" : photosShown ? " · tap the photos, a city, the plane, or the map" : " · tap a city, the plane, or the map to zoom");
   }
 
   let lastPlane = { x: 0, y: 0 };
@@ -433,7 +479,7 @@
   }
   function closePop(){ popCode = null; document.getElementById("pop").hidden = true; }
   document.addEventListener("click", e => { if (popCode && !document.getElementById("pop").contains(e.target)) closePop(); });
-  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (popCode) closePop(); else if (fsEl) leaveFull(); });
+  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (galEl) leaveGal(); else if (popCode) closePop(); else if (fsEl) leaveFull(); });
 
   // ---------- plane pop-up: everything known about the flight right now ----------
   const COMPASS = ["N","NE","E","SE","S","SW","W","NW"];
@@ -575,8 +621,8 @@
     fsEl.remove(); fsEl = null; ptrs.clear(); card.style.minHeight = "";
     document.body.classList.remove("fsopen"); renderMap();
   }
-  window.addEventListener("popstate", () => { fsPushed = false; closeFull(); });
-  function onDbl(e){ if (!fsEl || e.target.closest(".city,#plane")) return; const r = stageBox(); zoomAt(e.clientX - r.left, e.clientY - r.top, 2); }
+  window.addEventListener("popstate", () => { if (galEl){ galPushed = false; closeGal(); return; } fsPushed = false; closeFull(); });
+  function onDbl(e){ if (!fsEl || e.target.closest(".city,#plane,#photos")) return; const r = stageBox(); zoomAt(e.clientX - r.left, e.clientY - r.top, 2); }
   function onDown(e){
     if (e.target.closest(".tools,.pop")) return;
     if (!ptrs.size) moved = 0;
@@ -617,6 +663,96 @@
     if (e.key === "+" || e.key === "=") { const r = stageBox(); zoomAt(r.width / 2, r.height / 2, 1.6); }
     else if (e.key === "-") { const r = stageBox(); zoomAt(r.width / 2, r.height / 2, 1 / 1.6); }
   });
+
+  // ---------- trip photos: a stack on the map, then a viewer ----------
+  let photosOut = false, photosShown = false, photoList = null, photoLoad = null, galEl = null, galPushed = false, galAt = 0;
+  function loadPhotos(){
+    if (!photoLoad) photoLoad = (window.fetch ? fetch("photos/index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : { photos: [] }) : Promise.resolve({ photos: [] }))
+      .then(j => (Array.isArray(j && j.photos) ? j.photos : []).filter(p => p && /^\d{3}\.jpg$/.test(p.f)))
+      .catch(() => [])
+      .then(list => { photoList = list; renderMap(); return list; });
+    return photoLoad;
+  }
+  function showPhotos(){
+    const g = document.getElementById("photos");
+    if (photosOut && photoList === null){ loadPhotos(); return; }
+    const show = photosOut && photoList !== null && (photoList.length > 0 || demo);
+    if (show === photosShown) return;
+    photosShown = show;
+    if (show){
+      if (photoList.length) document.getElementById("snapimg").setAttribute("href", "photos/" + photoList[0].f);
+      g.removeAttribute("display"); g.classList.remove("arrive"); void g.getBoundingClientRect(); g.classList.add("arrive");
+    } else g.setAttribute("display", "none");
+  }
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function shotTime(t){   // the camera's own clock, so Penang time on the trip
+    const m = typeof t === "string" && t.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);
+    if (!m) return "";
+    const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])), h = +m[4];
+    return DAYS[d.getUTCDay()] + ", " + MONTHS[m[2] - 1] + " " + (+m[3]) + " · " + ((h + 11) % 12 + 1) + ":" + m[5] + (h < 12 ? " AM" : " PM");
+  }
+  function openGal(){
+    if (galEl) return;
+    closePop();
+    galEl = document.createElement("div"); galEl.className = "gal"; galEl.setAttribute("role", "dialog"); galEl.setAttribute("aria-label", "Trip photos");
+    galEl.innerHTML = '<div class="gtop"><span class="gcount"></span><button class="gx" aria-label="Close photos">×</button></div>' +
+      '<div class="gstage"><img alt=""><button class="gnav gprev" aria-label="Previous photo">‹</button><button class="gnav gnext" aria-label="Next photo">›</button></div>' +
+      '<div class="gcap"><span class="gc"></span><span class="gt"></span></div>';
+    document.body.appendChild(galEl); document.body.classList.add("fsopen");
+    galEl.querySelector(".gx").addEventListener("click", e => { e.stopPropagation(); leaveGal(); });
+    galEl.querySelector(".gprev").addEventListener("click", e => { e.stopPropagation(); showShot(galAt - 1); });
+    galEl.querySelector(".gnext").addEventListener("click", e => { e.stopPropagation(); showShot(galAt + 1); });
+    galEl.addEventListener("click", e => e.stopPropagation());
+    const stage = galEl.querySelector(".gstage"); let sx = null, sy = 0;
+    stage.addEventListener("pointerdown", e => { if (!e.target.closest("button")){ sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener("pointerup", e => {
+      if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showShot(galAt + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener("pointercancel", () => { sx = null; });
+    try { history.pushState({ kellyPhotos: 1 }, ""); galPushed = true; } catch (e) { galPushed = false; }
+    showShot(0);
+    galEl.querySelector(".gx").focus({ preventScroll: true });
+  }
+  function showShot(i){
+    if (!galEl) return;
+    const list = photoList || [], n = list.length, img = galEl.querySelector("img");
+    galEl.querySelectorAll(".gnav").forEach(b => { b.hidden = n < 2; });
+    if (!n){
+      img.hidden = true; galEl.querySelector(".gcount").textContent = "";
+      if (!galEl.querySelector(".gempty")){
+        const p = document.createElement("div"); p.className = "gempty";
+        p.textContent = "No photos yet. Add them to the trip-photos folder in the kellyFlight repo, and they'll show here.";
+        galEl.querySelector(".gstage").appendChild(p);
+      }
+      return;
+    }
+    galAt = (i % n + n) % n;
+    const p = list[galAt];
+    img.hidden = false; img.src = "photos/" + p.f; img.alt = p.c || "Trip photo " + (galAt + 1);
+    if (p.w && p.h){ img.width = p.w; img.height = p.h; }
+    galEl.querySelector(".gcount").textContent = (galAt + 1) + " / " + n;
+    galEl.querySelector(".gc").textContent = p.c || "";
+    galEl.querySelector(".gt").textContent = shotTime(p.t);
+    [1, -1].forEach(k => { const q = list[((galAt + k) % n + n) % n]; if (q && q !== p) new Image().src = "photos/" + q.f; });
+  }
+  function leaveGal(){ if (galPushed){ galPushed = false; history.back(); } else closeGal(); }
+  function closeGal(){
+    if (!galEl) return;
+    galEl.remove(); galEl = null;
+    if (!fsEl) document.body.classList.remove("fsopen");
+    const g = document.getElementById("photos"); g.focus && g.focus({ preventScroll: true });
+  }
+  document.addEventListener("keydown", e => {
+    if (!galEl) return;
+    if (e.key === "ArrowRight"){ e.preventDefault(); showShot(galAt + 1); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); showShot(galAt - 1); }
+  });
+  (function wirePhotos(){
+    const g = document.getElementById("photos");
+    g.addEventListener("click", e => { e.stopPropagation(); if (!fsEl || Date.now() - dragEndAt >= 400) openGal(); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openGal(); } });
+  })();
 
   // ---------- polling (only inside each leg's 5-hour window) ----------
   function finished(n){ const f = T.liveFlight(data[n]); return !!(f && (f.actual_in || f.cancelled)); }
@@ -664,7 +800,7 @@
 
   // Now and then, while flying, the plane does a trick (never with reduced motion).
   const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const TRICKS = { roll: 1700, loop: 2500, weave: 2800, flap: 1800, wag: 1450, hop: 1500 };
+  const TRICKS = { roll: 1700, loop: 2500, weave: 2800, flap: 1800, wag: 1450, hop: 1500, bird: 2100 };
   let lastTrick = "";
   (function trick(){
     const plane = document.getElementById("plane"), tg = plane.querySelector(".trick");

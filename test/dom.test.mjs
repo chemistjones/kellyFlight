@@ -152,4 +152,66 @@ assert.equal(w.__calls, 0, "demo never asks for live data");
 assert.ok(txt(d, "maphint").startsWith("Demo"), txt(d, "maphint"));
 console.log("DEMO HINT:", txt(d, "maphint"));
 w.close();
+// 8. Trip photos: hidden until the flight home takes off, then a stack that opens a viewer
+const manifest = { photos: [
+  { f: "001.jpg", w: 1200, h: 1600, t: "2026-12-06T08:30:00", c: "Sunrise at the hotel" },
+  { f: "002.jpg", w: 1600, h: 1200, t: "2026-12-09T13:05:00", c: "" },
+  { f: "003.jpg", w: 800, h: 600, t: null, c: "Char kway teow" } ] };
+const withPhotos = list => `window.__fetches = 0; window.fetch = async u => { window.__fetches++; return { ok: true, json: async () => (${JSON.stringify(list)}) }; };` + fs.readFileSync(site + "/source.js", "utf8");
+({ w, d, errs } = await load("?now=2026-12-12T00:00:00Z", withPhotos(manifest)));
+await new Promise(r => setTimeout(r, 100));
+assert.equal(d.getElementById("photos").getAttribute("display"), "none", "no photos before takeoff");
+assert.equal(w.__fetches, 0, "photo list not even asked for before takeoff");
+w.close();
+({ w, d, errs } = await load("?now=2026-12-17T10:00:00Z", withPhotos(manifest)));
+await new Promise(r => setTimeout(r, 100));
+assert.deepEqual(errs, [], errs.join("\n"));
+const ph = d.getElementById("photos");
+assert.equal(ph.getAttribute("display"), null, "photos out in the air");
+assert.equal(d.getElementById("snapimg").getAttribute("href"), "photos/001.jpg");
+assert.ok(txt(d, "maphint").includes("tap the photos"), txt(d, "maphint"));
+ph.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+let gal = d.querySelector(".gal");
+assert.ok(gal, "viewer opens"); assert.ok(!d.querySelector(".fsmap"), "photos open straight away, not the big map");
+const gtxt = () => gal.textContent.replace(/\s+/g, " ").trim();
+console.log("GALLERY:", gtxt());
+assert.ok(gtxt().includes("1 / 3") && gtxt().includes("Sunrise at the hotel") && gtxt().includes("Sun, Dec 6 · 8:30 AM"));
+assert.equal(gal.querySelector("img").getAttribute("src"), "photos/001.jpg");
+gal.querySelector(".gnext").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(gtxt().includes("2 / 3") && gtxt().includes("Wed, Dec 9 · 1:05 PM"), gtxt());
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight" }));
+assert.ok(gtxt().includes("3 / 3") && gtxt().includes("Char kway teow"));
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight" }));
+assert.ok(gtxt().includes("1 / 3"), "wraps around");
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft" }));
+assert.ok(gtxt().includes("3 / 3"));
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
+await new Promise(r => setTimeout(r, 50));
+assert.ok(!d.querySelector(".gal"), "Escape closes the viewer");
+// from the full-screen map too, and the map stays open after
+w.Element.prototype.getBoundingClientRect = function(){ return { left: 0, top: 0, right: 390, bottom: 844, width: 390, height: 844, x: 0, y: 0 }; };
+d.getElementById("map").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(d.querySelector(".fsmap"));
+d.getElementById("photos").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(d.querySelector(".gal") && d.querySelector(".fsmap"));
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
+await new Promise(r => setTimeout(r, 50));
+assert.ok(!d.querySelector(".gal") && d.querySelector(".fsmap"), "viewer closes first, the map stays");
+assert.deepEqual(errs, [], errs.join("\n"));
+w.close();
+// an empty folder on the real page: no stack at all
+({ w, d, errs } = await load("?now=2026-12-17T10:00:00Z", withPhotos({ photos: [] })));
+await new Promise(r => setTimeout(r, 100));
+assert.equal(d.getElementById("photos").getAttribute("display"), "none", "no stack without photos");
+w.close();
+// the demo: the stack comes out once the demo plane takes off, even with no photos yet
+const jump = `const __n = Date.now; let __skip = 0; Date.now = () => __n() + __skip; window.__jump = ms => { __skip = ms; };` + withPhotos({ photos: [] });
+({ w, d, errs } = await load("?flyby=kjx7", jump));
+assert.equal(d.getElementById("photos").getAttribute("display"), "none", "demo starts on the ground");
+w.__jump(15000); await new Promise(r => setTimeout(r, 400));
+assert.equal(d.getElementById("photos").getAttribute("display"), null, "demo shows the stack in the air");
+d.getElementById("photos").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(d.querySelector(".gal .gempty").textContent.includes("trip-photos"));
+assert.deepEqual(errs, [], errs.join("\n"));
+w.close();
 console.log("dom tests ok");

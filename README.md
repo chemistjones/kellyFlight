@@ -40,3 +40,16 @@ Netlify builds `main` on every push. On the free plan a private repo may have
 only one Git contributor, so a commit by anyone Netlify doesn't recognize
 fails with "unrecognized Git contributor". This repository is public for that
 reason, which is safe because it holds no keys or secrets.
+
+## Trip photos
+
+Put photos in the `trip-photos/` folder (JPG, PNG or WebP). On each deploy, Netlify makes a
+copy of each one for phones in `site/photos/`: turned upright, at most 1600 px on its long side,
+and with all metadata (location, camera, times) removed. The page shows them as a stack on the map
+once the flight home has taken off; the demo address shows the stack too.
+
+Captions are optional: add `trip-photos/captions.txt` with one line per photo, like
+`IMG_20261207_123456.jpg: Char kway teow on Gurney Drive`.
+
+The originals in `trip-photos/` stay in this public repo as they were uploaded, including any
+location data the phone saved. Upload them all in one commit so they cost one deploy.
