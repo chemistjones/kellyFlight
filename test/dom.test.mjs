@@ -81,4 +81,57 @@ assert.deepEqual(errs, [], errs.join("\n"));
 assert.equal(d.querySelectorAll("#nerdbody img").length, 1);
 console.log("NERD:", txt(d, "nerdbody").slice(0, 400));
 w.close();
+// 6. Full-screen map: zoom, drag, plane details, city sheet, closing
+({ w, d, errs } = await load("?now=2026-12-17T11:00:00Z", stub2));
+await new Promise(r => setTimeout(r, 300));
+w.Element.prototype.getBoundingClientRect = function(){ return { left: 0, top: 0, right: 390, bottom: 844, width: 390, height: 844, x: 0, y: 0 }; };
+const ptr = (type, id, x, y, target) => { const e = new w.MouseEvent(type, { bubbles: true, clientX: x, clientY: y }); Object.defineProperty(e, "pointerId", { value: id }); (target || d.getElementById("map")).dispatchEvent(e); };
+const vb = () => d.getElementById("map").getAttribute("viewBox");
+assert.equal(d.querySelector(".fsmap"), null);
+d.getElementById("map").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(d.querySelector(".fsmap .stage svg#map"), "map moved into the full-screen view");
+assert.ok(d.body.classList.contains("fsopen"));
+const v0 = vb(); console.log("FS viewBox:", v0);
+assert.ok(v0 && !v0.includes("NaN") && v0 !== "0 0 1000 503", "starts zoomed in on a tall screen");
+// one-finger drag moves the view; the click after a drag is swallowed
+ptr("pointerdown", 1, 200, 400); ptr("pointermove", 1, 150, 380); ptr("pointerup", 1, 150, 380);
+assert.notEqual(vb(), v0, "drag pans");
+d.getElementById("map").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+// pinch out zooms in
+const w0 = +vb().split(" ")[2];
+ptr("pointerdown", 1, 150, 400); ptr("pointerdown", 2, 250, 400); ptr("pointermove", 2, 350, 400); ptr("pointerup", 1, 150, 400); ptr("pointerup", 2, 350, 400);
+assert.ok(+vb().split(" ")[2] < w0, "pinch zooms in");
+// buttons
+d.querySelector('.tools [data-a="fit"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.equal(+vb().split(" ")[2], 1000, "fit shows the whole width");
+d.querySelector('.tools [data-a="in"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(+vb().split(" ")[2] < 1000);
+// tap the plane: full flight details in a sheet
+await new Promise(r => setTimeout(r, 450));   // a tap right after a drag counts as part of the drag
+d.getElementById("plane").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+const pt = txt(d, "pop"); console.log("PLANE POP:", pt.slice(0, 700));
+assert.ok(d.querySelector(".fsmap #pop") && !d.getElementById("pop").hidden);
+for (const k of ["CX 884", "Headed to Los Angeles", "% of the way", "until landing", "Altitude", "36,000 ft", "mph", "B-KQA", "Everything the flight services sent", "Departs", "Arrives"]) assert.ok(pt.includes(k), k);
+assert.equal(d.querySelectorAll("#pop img.acphoto").length, 1);
+// tap a city: its times replace the plane sheet
+d.querySelector('.city[data-code="LAX"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+assert.ok(txt(d, "pop").startsWith("×Los Angeles"), txt(d, "pop"));
+// Escape closes the sheet, then the map; the map returns to the page
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+assert.ok(d.getElementById("pop").hidden && d.querySelector(".fsmap"));
+d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+await new Promise(r => setTimeout(r, 200));
+assert.equal(d.querySelector(".fsmap"), null, "map closed");
+assert.ok(d.querySelector("#mapcard > svg#map") && d.querySelector("#mapcard > #pop"), "map back in the page");
+assert.equal(vb(), "0 0 1000 503");
+assert.ok(!d.body.classList.contains("fsopen"));
+// before the window: plane sheet explains when live details start
+w.close();
+({ w, d, errs } = await load("?now=2026-12-12T00:00:00Z"));
+w.Element.prototype.getBoundingClientRect = function(){ return { left: 0, top: 0, right: 390, bottom: 844, width: 390, height: 844, x: 0, y: 0 }; };
+d.getElementById("plane").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+console.log("PLANE POP (today):", txt(d, "pop"));
+assert.ok(txt(d, "pop").includes("On the ground in Penang") && txt(d, "pop").includes("start 5 hours before departure"));
+assert.deepEqual(errs, [], errs.join("\n"));
+w.close();
 console.log("dom tests ok");
