@@ -17,7 +17,7 @@
   @media (prefers-reduced-motion: reduce){
     .heart,.heart.rest{animation:soft 2.2s ease-in-out infinite}
     @keyframes soft{0%,100%{transform:scale(1);opacity:.96}30%{transform:scale(1.01);opacity:1}}
-    #plane .bob,#plane .scarf{animation:none}
+    #plane .bob,#plane .scarf,#plane .trick,#plane .wing{animation:none!important}
   }
   .heart svg{position:absolute;inset:0;width:100%;height:100%}
   .count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12%;text-align:center}
@@ -69,6 +69,23 @@
   @keyframes spin{from{transform:scaleY(1)}50%{transform:scaleY(.15)}to{transform:scaleY(1)}}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   @keyframes flap{from{transform:skewY(-8deg)}to{transform:skewY(8deg)}}
+  /* In the air the plane shows off now and then; the black dot marks where it really is on the route. */
+  #plane .trick{transform-box:fill-box;transform-origin:center}
+  #plane .t-roll{animation:roll 1.6s ease-in-out}
+  #plane .t-loop{transform-origin:50% -110%;animation:loop 2.4s ease-in-out}
+  #plane .t-weave{animation:weave .9s ease-in-out 3}
+  #plane .t-flap .wing{transform-box:fill-box;transform-origin:center;animation:wingflap .28s ease-in-out 6}
+  #plane .t-wag{animation:wag .45s ease-in-out 3}
+  #plane .t-hop{animation:hop .7s ease-in-out 2}
+  @keyframes roll{0%,100%{transform:scaleY(1)}25%{transform:translateY(-3px) scaleY(0)}50%{transform:translateY(-5px) scaleY(-1)}75%{transform:translateY(-3px) scaleY(0)}}
+  @keyframes loop{0%{transform:rotate(0)}100%{transform:rotate(-360deg)}}
+  @keyframes weave{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-8deg)}75%{transform:translateY(8px) rotate(8deg)}}
+  @keyframes wingflap{0%,100%{transform:scaleY(1)}30%{transform:scaleY(2.4)}70%{transform:scaleY(.3)}}
+  @keyframes wag{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(14deg)}}
+  @keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px)}70%{transform:translateY(2px)}}
+  #truedot{pointer-events:none}
+  .demobar{width:min(96vw,820px);box-sizing:border-box;margin-bottom:-14px;padding:6px 10px;border-radius:8px;background:#f4e6c4;color:#3b2a14;font:12.5px/1.35 Georgia,serif;text-align:center}
+  .demobar a{color:#7a1f1f}
   .pop{position:absolute;z-index:5;width:min(250px,78vw);box-sizing:border-box;background:#f4e6c4;color:#3b2a14;border:2px solid #6b4a1f;border-radius:8px;padding:10px 12px 8px;font:13px/1.35 Georgia,"Times New Roman",serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .pop h3{margin:0 0 6px;font-size:15px;font-variant:small-caps;letter-spacing:.04em}
   .pop .x{position:absolute;right:6px;top:2px;border:0;background:none;font-size:18px;color:#6b4a1f;cursor:pointer;padding:2px 6px}
@@ -128,6 +145,7 @@
     <details class="nerd" id="nerd" hidden><summary>Behind the scenes: the raw flight data</summary><div id="nerdbody"></div></details>
   </section>
 
+  <div class="demobar" id="demobar" hidden>Demo: the whole trip home in two minutes, with made-up times. <a href="./">Back to the real countdown</a></div>
   <div class="mapcard" id="mapcard">
     <svg class="map" id="map" viewBox="0 0 1000 503" role="img" aria-label="Map of the trip home: Penang, Hong Kong, Los Angeles, Phoenix">
       <defs>
@@ -156,14 +174,15 @@
       </g>
       <g id="routes" fill="none" stroke-linecap="round"></g>
       <g id="leglabels" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#7a1f1f"></g>
+      <circle id="truedot" r="5" fill="#111" stroke="#f3e3bd" stroke-width="1.5" display="none"/>
       <g id="cities"></g>
       <g id="plane" class="parked" tabindex="0" role="button" aria-label="Flight details">
         <circle class="hit" r="30" fill="transparent" stroke="none"/>
-        <g class="bob">
+        <g class="trick"><g class="bob">
           <!-- little open-cockpit biplane, facing right; origin at its centre -->
           <g transform="translate(-34,-24)">
             <path class="scarf" d="M31,9 C22,7 16,12 8,9 C14,14 22,12 31,13Z" fill="#c1121f"/>
-            <rect x="12" y="4" width="44" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
+            <rect class="wing" x="12" y="4" width="44" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
             <line x1="22" y1="9" x2="22" y2="26" stroke="#4a2410" stroke-width="1.6"/>
             <line x1="46" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width="1.6"/>
             <line x1="22" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width=".7"/>
@@ -173,14 +192,14 @@
             <path d="M28.5,11 C29,6 37,6 37.5,11Z" fill="#6b4a1f"/>
             <rect x="32" y="10.2" width="6" height="2.6" rx="1.2" fill="#2b3a4a"/>
             <path d="M27,15 C29,16 37,16 39,15 L39,17 L27,17Z" fill="#4a2410"/>
-            <rect x="14" y="24" width="42" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
+            <rect class="wing" x="14" y="24" width="42" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
             <line x1="40" y1="29" x2="44" y2="36" stroke="#4a2410" stroke-width="1.4"/>
             <circle cx="44" cy="37" r="3.2" fill="#3b2a14"/>
             <circle cx="64" cy="21" r="2.2" fill="#4a2410"/>
             <rect class="prop" x="64" y="9" width="3" height="24" rx="1.5" fill="#5a3d1c" opacity=".85"/>
             <path d="M33,22 l2,-2 a1.4,1.4 0 0 1 2,2 l-2,2 l-2,-2 a1.4,1.4 0 0 1 2,-2z" fill="#c1121f"/>
           </g>
-        </g>
+        </g></g>
       </g>
     </svg>
     <div class="pop" id="pop" hidden></div>
@@ -201,7 +220,12 @@
   const qs = new URLSearchParams(location.search);
   const fakeNow = qs.get("now") ? Date.parse(qs.get("now")) : NaN;
   const t0 = Date.now();
-  const now = () => Number.isFinite(fakeNow) ? fakeNow + (Date.now() - t0) : Date.now();
+  // Demo: an unlisted address (?flyby=kjx7) plays the whole trip in DEMO_SECS seconds, on a loop,
+  // without asking for live data. Nothing on the page links to it.
+  const demo = qs.get("flyby") === "kjx7";
+  const DEMO_SECS = 120, DEMO_FROM = Date.parse(LEGS[0].schedOut) - 20 * 60e3, DEMO_TO = Date.parse(LEGS[2].schedIn) + 20 * 60e3;
+  const now = () => demo ? DEMO_FROM + ((Date.now() - t0) / 1000 % DEMO_SECS) / DEMO_SECS * (DEMO_TO - DEMO_FROM) :
+    Number.isFinite(fakeNow) ? fakeNow + (Date.now() - t0) : Date.now();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const el = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const pts2d = pts => pts.map((p,i) => (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join("");
@@ -336,7 +360,10 @@
       pos = T.project(g.lat, g.lon); const q = T.project(g2.lat, g2.lon);
       ang = Math.max(-35, Math.min(35, Math.atan2(q.y - pos.y, q.x - pos.x) * 180 / Math.PI));
     }
-    const lift = pr.mode === "air" ? 0 : -20;    // sits just above the city dot when parked
+    const lift = pr.mode === "air" ? -24 : -20;  // floats above its true spot (the black dot) in the air, above the city when parked
+    const dot = document.getElementById("truedot");
+    if (pr.mode === "air"){ dot.setAttribute("cx", pos.x.toFixed(1)); dot.setAttribute("cy", pos.y.toFixed(1)); dot.removeAttribute("display"); }
+    else dot.setAttribute("display", "none");
     lastPlane = { x: pos.x, y: pos.y + lift };
     const plane = document.getElementById("plane");
     plane.setAttribute("transform", "translate(" + pos.x.toFixed(1) + "," + (pos.y + lift).toFixed(1) + ") rotate(" + ang.toFixed(1) + ") scale(1.35)");
@@ -346,7 +373,7 @@
       "Flying " + leg.label + " to " + b.name + (!pr.live ? " · position estimated from the schedule" :
         pr.fixAge === null ? " · position estimated from the flight times" :
         pr.fixAge <= 10 * 60e3 ? " · live" : " · estimated, last seen " + ago(pr.fixAge) + " ago");
-    hint.textContent = where + (fsEl ? "" : " · tap a city, the plane, or the map to zoom");
+    hint.textContent = (demo ? "Demo · " : "") + where + (fsEl ? "" : " · tap a city, the plane, or the map to zoom");
   }
 
   let lastPlane = { x: 0, y: 0 };
@@ -625,14 +652,29 @@
   drawStatic();
   renderAll();
   tick();
+  if (demo) document.getElementById("demobar").hidden = false;
   loadMock().then(isMock => {
     renderAll();
-    if (isMock) return;
+    if (isMock || demo) return;
     poll();
     setInterval(poll, 60e3);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
   });
-  setInterval(renderMap, 15e3);   // plane creeps along between updates
+  setInterval(renderMap, demo ? 120 : 15e3);   // plane creeps along between updates (smoothly in the demo)
+
+  // Now and then, while flying, the plane does a trick (never with reduced motion).
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TRICKS = { roll: 1700, loop: 2500, weave: 2800, flap: 1800, wag: 1450, hop: 1500 };
+  let lastTrick = "";
+  (function trick(){
+    const plane = document.getElementById("plane"), tg = plane.querySelector(".trick");
+    if (!calm && plane.getAttribute("class") === "flying"){
+      const names = Object.keys(TRICKS).filter(n => n !== lastTrick), name = names[Math.floor(Math.random() * names.length)];
+      lastTrick = name; tg.setAttribute("class", "trick t-" + name);
+      setTimeout(() => tg.setAttribute("class", "trick"), TRICKS[name]);
+    }
+    setTimeout(trick, (demo ? 3500 : 7000) + Math.random() * (demo ? 2000 : 6000));
+  })();
 })();
 </script>
 </body>
