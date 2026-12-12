@@ -17,7 +17,7 @@
   @media (prefers-reduced-motion: reduce){
     .heart,.heart.rest{animation:soft 2.2s ease-in-out infinite}
     @keyframes soft{0%,100%{transform:scale(1);opacity:.96}30%{transform:scale(1.01);opacity:1}}
-    #plane .bob,#plane .scarf,#plane .trick,#plane .wing,#plane .bw,#photos.arrive{animation:none!important}
+    #plane .bob,#plane .scarf,#plane .trick,#plane .wing,#plane .bw,#photos.arrive .photoart{animation:none!important}
   }
   .heart svg{position:absolute;inset:0;width:100%;height:100%}
   .count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12%;text-align:center}
@@ -113,7 +113,7 @@
   .pop .bar i{display:block;height:100%;background:#c1121f}
   .mapcard svg.map{cursor:zoom-in}
   #photos{cursor:pointer;outline:none}
-  #photos.arrive{animation:arrive 1.4s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:center}
+  #photos.arrive .photoart{animation:arrive 1.4s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:center}
   @keyframes arrive{0%{opacity:0;transform:translateY(-40px) scale(.4) rotate(-25deg)}100%{opacity:1;transform:none}}
   #photos:focus-visible .front{stroke:#c1121f;stroke-width:2.5}
   .gal{position:fixed;inset:0;z-index:60;background:rgba(26,16,7,.96);color:#f4e6c4;display:flex;flex-direction:column;font:14px/1.4 Georgia,"Times New Roman",serif;touch-action:pan-y}
@@ -200,7 +200,7 @@
       <g id="leglabels" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#7a1f1f"></g>
       <circle id="truedot" r="5" fill="#111" stroke="#f3e3bd" stroke-width="1.5" display="none"/>
       <g id="cities"></g>
-      <g id="photos" tabindex="0" role="button" aria-label="Trip photos" display="none" transform="translate(272,404)">
+      <g id="photos" tabindex="0" role="button" aria-label="Trip photos" display="none" transform="translate(620,412) scale(1.3)"><g class="photoart">
         <circle r="56" fill="transparent"/>
         <g transform="rotate(-14)"><rect x="-31" y="-38" width="62" height="74" rx="2" fill="#e4d8bd" stroke="#6b4a1f" stroke-width="1"/></g>
         <g transform="rotate(9)">
@@ -215,7 +215,7 @@
           <rect x="-12" y="-44" width="24" height="10" fill="#e9d9a6" opacity=".85" transform="rotate(-6)"/>
         </g>
         <text y="58" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-style="italic" fill="#3b2a14" stroke="#f3e3bd" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Trip photos</text>
-      </g>
+      </g></g>
       <g id="plane" class="parked" tabindex="0" role="button" aria-label="Flight details">
         <circle class="hit" r="30" fill="transparent" stroke="none"/>
         <g class="trick"><g class="bob">
