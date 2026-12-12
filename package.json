@@ -1,0 +1,13 @@
+{
+  "name": "home-to-kelly",
+  "private": true,
+  "type": "module",
+  "description": "Countdown page for Kelly, with a free live flight helper",
+  "scripts": {
+    "build:page": "python3 -c \"import json; land=json.load(open('build/land.json')); s=open('build/index.template.html').read().replace('__LAND__', land['d']); open('site/index.html','w').write(s)\"",
+    "test": "node test/trip.test.mjs && node test/legcore.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

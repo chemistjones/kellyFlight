@@ -1,0 +1,7 @@
+# The page is plain files in site/; nothing to build.
+[build]
+  publish = "site"
+  command = "echo no build step"
+
+[functions]
+  directory = "netlify/functions"

@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.env
+*.zip
+options/
+build/land50.json
+build/land110.json

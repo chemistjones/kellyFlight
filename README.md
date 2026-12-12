@@ -1,0 +1,35 @@
+# Home to Kelly
+
+A heart that counts down to Chad landing in Phoenix on Thursday, Dec 17, 2026,
+with a flight box and an old-map view of the trip home
+(Penang → Hong Kong → Los Angeles → Phoenix).
+
+- `site/`: the page (plain HTML and JavaScript, published as is).
+- `netlify/functions/leg.mjs`: a small helper at `/api/leg?n=1|2|3` that
+  gathers free live data for one flight, starting 5 hours before it leaves.
+- `netlify/lib/legcore.mjs`: the helper's logic (tested in `test/`).
+- `build/`: the page template and the land outline used to make `site/index.html`.
+
+## Free data sources
+
+| What | Where from | Limit |
+|---|---|---|
+| Delays, gates, bag belt | [Aviationstack](https://aviationstack.com/) free plan | 100 requests a month; the helper stops at 90 and the whole trip needs about 75 |
+| Where the plane is | [airplanes.live](https://airplanes.live/), then [adsb.fi](https://adsb.fi/) | free, no key, personal use |
+| Plane details and photo | [adsbdb](https://www.adsbdb.com/) | free, no key |
+
+Over the ocean, radar loses the plane; the page keeps it moving along the
+route from the last place it was seen, and says how long ago that was.
+
+## The key
+
+The Aviationstack key is **never** in this repository. It goes in the Netlify
+project's environment variables as `AVIATIONSTACK_KEY` (scope: Functions,
+marked secret). Without it, the page still works: planned times, plus the
+plane's radar position once it takes off.
+
+## Tests
+
+```
+npm test
+```

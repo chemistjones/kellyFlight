@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Until I'm home</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#1a0b10;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff}
+  .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;box-sizing:border-box}
+  .heart{position:relative;width:min(86vw,460px);aspect-ratio:1/0.92;animation:beat 1.1s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(230,30,60,.55))}
+  /* After a few excited beats the heart settles into a calm resting beat (~64 bpm) with a soft glow. */
+  .heart.rest{animation:rest .95s ease-in-out infinite}
+  @keyframes rest{0%,100%{transform:scale(1);filter:drop-shadow(0 0 22px rgba(230,30,60,.4))}
+    12%{transform:scale(1.03);filter:drop-shadow(0 0 32px rgba(230,30,60,.6))}22%{transform:scale(1.005)}
+    32%{transform:scale(1.02)}46%{transform:scale(1);filter:drop-shadow(0 0 24px rgba(230,30,60,.45))}}
+  @media (prefers-reduced-motion: reduce){
+    .heart,.heart.rest{animation:soft 2.2s ease-in-out infinite}
+    @keyframes soft{0%,100%{transform:scale(1);opacity:.96}30%{transform:scale(1.01);opacity:1}}
+    #plane .bob,#plane .scarf{animation:none}
+  }
+  .heart svg{position:absolute;inset:0;width:100%;height:100%}
+  .count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12%;text-align:center}
+  .nums{display:flex;gap:min(3vw,14px)}
+  .u{display:flex;flex-direction:column;align-items:center}
+  .n{font-size:min(9vw,44px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .l{font-size:min(2.8vw,12px);letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+  .cap{font-size:min(4.6vw,20px);opacity:.9;text-align:center}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(.98)}45%{transform:scale(1.05)}60%{transform:scale(1)}}
+
+  /* FlightAware box */
+  .fa{width:min(92vw,420px);box-sizing:border-box;border:1px solid rgba(255,77,109,.35);background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.35}
+  .fa h2{margin:0 0 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.7;display:flex;justify-content:space-between}
+  .leg{padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .leg:first-of-type{border-top:0}
+  .leg .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .leg b{font-weight:650}
+  .route{opacity:.85}
+  .pill{font-size:10.5px;padding:1px 7px;border-radius:99px;white-space:nowrap;background:rgba(90,200,120,.18);color:#9be7b0}
+  .pill.warn{background:rgba(255,190,60,.18);color:#ffd27a}
+  .pill.bad{background:rgba(255,80,80,.2);color:#ff9b9b}
+  .times{opacity:.8;font-variant-numeric:tabular-nums}
+  .na{opacity:.55;font-style:italic;font-size:11.5px}
+  .foot{opacity:.5;font-size:10.5px;margin-top:4px}
+
+  .nerd{margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+  .nerd summary{cursor:pointer;font-size:11px;opacity:.6;list-style:none}
+  .nerd summary::before{content:"\25B8  "}
+  .nerd[open] summary::before{content:"\25BE  "}
+  .nerd h4{margin:8px 0 2px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .nerd table{width:100%;border-collapse:collapse;font:11px/1.35 ui-monospace,Menlo,Consolas,monospace}
+  .nerd td{padding:1px 0;vertical-align:top;opacity:.85}
+  .nerd td:first-child{opacity:.55;padding-right:8px;white-space:nowrap}
+  .nerd .acphoto{display:block;max-width:100%;border-radius:6px;margin:4px 0}
+  .nerd p{font-size:11px;opacity:.6;margin:6px 0 0}
+
+  /* Travel map */
+  .mapcard{width:min(96vw,820px);position:relative;border-radius:10px;overflow:visible}
+  .mapcard svg.map{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 3px #5a3d1c,0 0 0 5px #c9a465,0 10px 30px rgba(0,0,0,.5)}
+  .maphint{font-size:11px;opacity:.55;text-align:center;margin-top:8px}
+  .city{cursor:pointer}
+  .city:focus{outline:none}
+  .city:focus .dot,.city:hover .dot{stroke:#c1121f;stroke-width:3}
+  #plane .prop{transform-box:fill-box;transform-origin:center;animation:spin .12s linear infinite}
+  #plane.parked .prop{animation-duration:.5s}
+  #plane .bob{animation:bob 2.4s ease-in-out infinite}
+  #plane.parked .bob{animation:none}
+  #plane .scarf{transform-box:fill-box;transform-origin:left center;animation:flap .5s ease-in-out infinite alternate}
+  @keyframes spin{from{transform:scaleY(1)}50%{transform:scaleY(.15)}to{transform:scaleY(1)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes flap{from{transform:skewY(-8deg)}to{transform:skewY(8deg)}}
+  .pop{position:absolute;z-index:5;width:min(250px,78vw);box-sizing:border-box;background:#f4e6c4;color:#3b2a14;border:2px solid #6b4a1f;border-radius:8px;padding:10px 12px 8px;font:13px/1.35 Georgia,"Times New Roman",serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .pop h3{margin:0 0 6px;font-size:15px;font-variant:small-caps;letter-spacing:.04em}
+  .pop .x{position:absolute;right:6px;top:2px;border:0;background:none;font-size:18px;color:#6b4a1f;cursor:pointer;padding:2px 6px}
+  .pop .row{border-top:1px dashed #b8955a;padding:6px 0 4px}
+  .pop .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .pop .st{display:inline-block;font:11px/1.4 -apple-system,sans-serif;padding:0 6px;border-radius:99px;background:#2f7d46;color:#fff;margin-left:4px}
+  .pop .st.warn{background:#b7791f}.pop .st.bad{background:#a61b1b}
+  .pop .na{color:#6b4a1f}
+  .pop .tz{font-size:10.5px;opacity:.7;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="heart" id="heart">
+    <svg viewBox="0 0 100 92" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs>
+      <path fill="url(#g)" d="M50 90 C20 68 2 50 2 28 C2 13 13 2 27 2 C37 2 45 8 50 16 C55 8 63 2 73 2 C87 2 98 13 98 28 C98 50 80 68 50 90Z"/>
+    </svg>
+    <div class="count" id="count">
+      <div class="nums">
+        <div class="u"><span class="n" id="d">0</span><span class="l">days</span></div>
+        <div class="u"><span class="n" id="h">00</span><span class="l">hrs</span></div>
+        <div class="u"><span class="n" id="m">00</span><span class="l">min</span></div>
+        <div class="u"><span class="n" id="s">00</span><span class="l">sec</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap" id="cap">until I'm home with you</div>
+
+  <section class="fa" aria-label="Flight updates">
+    <h2><span>Flight updates</span><span id="srcname">Planned times</span></h2>
+    <div id="legs"></div>
+    <div class="foot" id="tznote"></div>
+    <details class="nerd" id="nerd" hidden><summary>Behind the scenes: the raw flight data</summary><div id="nerdbody"></div></details>
+  </section>
+
+  <div class="mapcard" id="mapcard">
+    <svg class="map" id="map" viewBox="0 0 1000 503" role="img" aria-label="Map of the trip home: Penang, Hong Kong, Los Angeles, Phoenix">
+      <defs>
+        <radialGradient id="paper" cx="50%" cy="45%" r="75%">
+          <stop offset="0" stop-color="#f3e3bd"/><stop offset=".7" stop-color="#e6cf9c"/><stop offset="1" stop-color="#bf9a5c"/>
+        </radialGradient>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+          <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 .09 0"/>
+        </filter>
+      </defs>
+      <rect width="1000" height="503" fill="url(#paper)"/>
+      <g id="grat" stroke="#8a6a3a" stroke-width=".6" stroke-dasharray="3 5" opacity=".45" fill="none"></g>
+      <path id="land" d="__LAND__" fill="#d2b072" stroke="#6b4a1f" stroke-width="1" stroke-linejoin="round" opacity=".95"/>
+      <rect width="1000" height="503" filter="url(#grain)" pointer-events="none"/>
+      <g id="rose" transform="translate(905,410)" opacity=".8" fill="#6b4a1f" stroke="#6b4a1f">
+        <circle r="34" fill="none" stroke-width="1.2"/><circle r="27" fill="none" stroke-width=".6" stroke-dasharray="2 3"/>
+        <path d="M0,-44 L7,0 L0,44 L-7,0Z" stroke="none"/><path d="M-44,0 L0,-7 L44,0 L0,7Z" stroke="none" opacity=".55"/>
+        <path d="M0,-44 L7,0 L0,0Z" fill="#c1121f" stroke="none"/>
+        <text y="-49" text-anchor="middle" font-family="Georgia,serif" font-size="14" stroke="none">N</text>
+      </g>
+      <g font-family="Georgia,'Times New Roman',serif" fill="#4a3216">
+        <text x="28" y="48" font-size="38" font-style="italic">The Way Home</text>
+        <text x="30" y="74" font-size="15" letter-spacing="2" opacity=".8">PENANG · HONG KONG · LOS ANGELES · PHOENIX</text>
+        <text x="520" y="330" font-size="22" font-style="italic" opacity=".35" letter-spacing="6">PACIFIC OCEAN</text>
+      </g>
+      <g id="routes" fill="none" stroke-linecap="round"></g>
+      <g id="leglabels" font-family="Georgia,serif" font-size="18" font-style="italic" fill="#7a1f1f"></g>
+      <g id="cities"></g>
+      <g id="plane" class="parked">
+        <g class="bob">
+          <!-- little open-cockpit biplane, facing right; origin at its centre -->
+          <g transform="translate(-34,-24)">
+            <path class="scarf" d="M31,9 C22,7 16,12 8,9 C14,14 22,12 31,13Z" fill="#c1121f"/>
+            <rect x="12" y="4" width="44" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
+            <line x1="22" y1="9" x2="22" y2="26" stroke="#4a2410" stroke-width="1.6"/>
+            <line x1="46" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width="1.6"/>
+            <line x1="22" y1="9" x2="46" y2="26" stroke="#4a2410" stroke-width=".7"/>
+            <path d="M6,20 C6,15 12,14 20,15 L54,16 C60,16 63,18 63,21 C63,24 60,26 54,26 L20,27 C12,28 7,26 6,23Z" fill="#e9dcc0" stroke="#4a2410" stroke-width="1.2"/>
+            <path d="M2,12 L10,12 L13,20 L4,21Z" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
+            <circle cx="33" cy="12" r="4.5" fill="#f1c9a0" stroke="#4a2410" stroke-width="1"/>
+            <path d="M28.5,11 C29,6 37,6 37.5,11Z" fill="#6b4a1f"/>
+            <rect x="32" y="10.2" width="6" height="2.6" rx="1.2" fill="#2b3a4a"/>
+            <path d="M27,15 C29,16 37,16 39,15 L39,17 L27,17Z" fill="#4a2410"/>
+            <rect x="14" y="24" width="42" height="5" rx="2.5" fill="#a8322a" stroke="#4a2410" stroke-width="1"/>
+            <line x1="40" y1="29" x2="44" y2="36" stroke="#4a2410" stroke-width="1.4"/>
+            <circle cx="44" cy="37" r="3.2" fill="#3b2a14"/>
+            <circle cx="64" cy="21" r="2.2" fill="#4a2410"/>
+            <rect class="prop" x="64" y="9" width="3" height="24" rx="1.5" fill="#5a3d1c" opacity=".85"/>
+            <path d="M33,22 l2,-2 a1.4,1.4 0 0 1 2,2 l-2,2 l-2,-2 a1.4,1.4 0 0 1 2,-2z" fill="#c1121f"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="pop" id="pop" hidden></div>
+    <div class="maphint" id="maphint">Tap a city for its flights</div>
+  </div>
+</div>
+<script src="trip.js"></script>
+<script src="source.js"></script>
+<script>
+(function(){
+  "use strict";
+  const T = window.Trip, A = T.AIRPORTS, LEGS = T.LEGS;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const data = {1:null,2:null,3:null};       // latest FlightAware answer per leg
+  const lastFetch = {1:0,2:0,3:0};
+  const viewerTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  // Test hook: ?now=2026-12-17T10:00:00Z pretends it's that time (no effect otherwise).
+  const qs = new URLSearchParams(location.search);
+  const fakeNow = qs.get("now") ? Date.parse(qs.get("now")) : NaN;
+  const t0 = Date.now();
+  const now = () => Number.isFinite(fakeNow) ? fakeNow + (Date.now() - t0) : Date.now();
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const el = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const pts2d = pts => pts.map((p,i) => (i ? "L" : "M") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join("");
+
+  // ---------- countdown ----------
+  const pad = n => String(n).padStart(2,"0");
+  function tick(){
+    const target = T.homeAt(data);
+    let ms = target - now();
+    if (ms <= 0){
+      document.getElementById("count").innerHTML = '<div class="n">Home!</div>';
+      document.getElementById("cap").textContent = "I'm home with you";
+    } else {
+      const s = Math.floor(ms/1000);
+      document.getElementById("d").textContent = Math.floor(s/86400);
+      document.getElementById("h").textContent = pad(Math.floor(s%86400/3600));
+      document.getElementById("m").textContent = pad(Math.floor(s%3600/60));
+      document.getElementById("s").textContent = pad(s%60);
+    }
+    setTimeout(tick, 1000 - (Date.now()%1000));
+  }
+
+  // ---------- FlightAware box ----------
+  function inWindow(leg){ return now() >= T.windowOpensAt(leg); }
+  function legHtml(leg){
+    const d = data[leg.n], tm = T.legTimes(leg, d), st = T.legStatus(leg, d);
+    const a = A[leg.from], b = A[leg.to];
+    const day = T.dayStr(tm.dep, viewerTz);
+    const dep = (tm.depKind === "actual" ? "Left " : tm.depKind === "est" ? "Leaves " : "Leaves ") + T.timeStr(tm.dep, viewerTz);
+    const arr = (tm.arrKind === "actual" ? "Arrived " : "Arrives ") + T.timeStr(tm.arr, viewerTz);
+    let extra = "";
+    if (tm.live){
+      const f = d.flight, bits = [];
+      if (f.gate_origin) bits.push(a.code + " gate " + f.gate_origin);
+      if (f.gate_destination) bits.push(b.code + " gate " + f.gate_destination);
+      if (f.baggage_claim) bits.push("bags: belt " + f.baggage_claim);
+      if (bits.length) extra = '<div class="times">' + esc(bits.join(" · ")) + "</div>";
+    } else if (inWindow(leg)) {
+      extra = '<div class="na">(real-time flight information not available yet)</div>';
+    }
+    return '<div class="leg"><div class="top"><span><b>' + esc(leg.label) + '</b> <span class="route">' + esc(a.name + " → " + b.name) +
+      '</span></span><span class="pill ' + st.tone + '">' + esc(st.text) + '</span></div>' +
+      '<div class="times">' + esc(day + " · " + dep + " · " + arr) + '</div>' + extra + '</div>';
+  }
+  function renderBox(){
+    document.getElementById("legs").innerHTML = LEGS.map(legHtml).join("");
+    const live = LEGS.some(l => data[l.n] && data[l.n].live);
+    const used = [];
+    LEGS.forEach(l => ((data[l.n] && data[l.n].sources) || []).forEach(x => { if (CREDITS[x] && used.indexOf(x) < 0) used.push(x); }));
+    document.getElementById("tznote").innerHTML = esc("Times in your time zone (" + T.tzName(now(), viewerTz) + ")" +
+      (live ? " · live" : " · planned times; live from 5 hours before each flight")) +
+      (used.length ? '<br>Data: ' + used.map(x => '<a href="' + CREDITS[x] + '" target="_blank" rel="noopener">' + esc(x) + '</a>').join(", ") : "");
+    document.getElementById("srcname").textContent = live ? "Live" : "Planned times";
+  }
+
+  // ---------- behind-the-scenes panel (only once a leg has taken off) ----------
+  function rows(obj){
+    return Object.keys(obj).filter(k => obj[k] !== null && obj[k] !== undefined && typeof obj[k] !== "object")
+      .map(k => "<tr><td>" + esc(k) + "</td><td>" + esc(obj[k]) + "</td></tr>").join("");
+  }
+  // Each free source, credited with a link (adsb.fi asks for one).
+  const CREDITS = { "Aviationstack": "https://aviationstack.com/", "airplanes.live": "https://airplanes.live/",
+    "adsb.fi": "https://adsb.fi/", "adsbdb": "https://www.adsbdb.com/" };
+  function renderNerd(){
+    const shown = LEGS.filter(l => { const tm = T.legTimes(l, data[l.n]); return tm.live && tm.leftGate; });
+    const box = document.getElementById("nerd");
+    if (!shown.length){ box.hidden = true; return; }
+    box.hidden = false;
+    let h = "";
+    shown.forEach(l => {
+      const d = data[l.n];
+      const ac = d.aircraft || null;
+      h += "<h4>" + esc(l.label) + "</h4>";
+      if (ac && typeof ac.photo === "string" && /^https:\/\/[\w.-]+\/[\w.\/%-]+$/.test(ac.photo))
+        h += '<img class="acphoto" alt="The plane flying this leg" src="' + esc(ac.photo) + '">';
+      h += "<table>" + rows(d.flight || {}) + (d.position ? rows(d.position) : "") + (ac ? rows(Object.assign({}, ac, { photo: null })) : "") + "</table>";
+    });
+    h += "<p>Every few minutes, starting 5 hours before each flight, this page asks a small helper on its own web host for the latest. " +
+      "The helper gets delays and gates from Aviationstack, the plane's radar position from airplanes.live (or adsb.fi), " +
+      "and the plane's details from adsbdb. Over the ocean, where radar can't hear the plane, the little biplane keeps flying " +
+      "along the route from the last place it was seen.</p>";
+    document.getElementById("nerdbody").innerHTML = h;
+  }
+
+  // ---------- map ----------
+  function drawStatic(){
+    const g = document.getElementById("grat");
+    for (let lon = 90; lon <= 255; lon += 15){
+      const p0 = T.project(-6, lon), p1 = T.project(60, lon);
+      g.appendChild(el("line", {x1:p0.x, y1:p0.y, x2:p1.x, y2:p1.y}));
+    }
+    for (let lat = 0; lat <= 60; lat += 15){
+      const p = T.project(lat, 90);
+      g.appendChild(el("line", {x1:0, y1:p.y, x2:1000, y2:p.y}));
+    }
+    const labels = document.getElementById("leglabels");
+    LEGS.forEach((leg, i) => {
+      const mid = T.gcPoint(A[leg.from], A[leg.to], .5), p = T.project(mid.lat, mid.lon);
+      const off = [[18,16,"start"],[0,-16,"middle"],[-8,-44,"end"]][i];
+      const tx = el("text", {x:p.x+off[0], y:p.y+off[1], "text-anchor":off[2]}); tx.textContent = leg.label; labels.appendChild(tx);
+    });
+    const cities = document.getElementById("cities");
+    const lab = {PEN:[14,24,"start"], HKG:[14,26,"start"], LAX:[-14,-14,"end"], PHX:[8,34,"end"]};
+    Object.values(A).forEach(c => {
+      const p = T.project(c.lat, c.lon);
+      const grp = el("g", {class:"city", tabindex:"0", role:"button", "aria-label": c.name + " flights", "data-code": c.code});
+      grp.appendChild(el("circle", {cx:p.x, cy:p.y, r:24, fill:"transparent"}));
+      grp.appendChild(el("circle", {class:"dot", cx:p.x, cy:p.y, r:6, fill:"#7a1f1f", stroke:"#f3e3bd", "stroke-width":2}));
+      const L = lab[c.code];
+      const tx = el("text", {x:p.x+L[0], y:p.y+L[1], "text-anchor":L[2], "font-family":"Georgia,serif", "font-size":"23", fill:"#3b2a14", "font-weight":"bold"});
+      tx.textContent = c.code === "PHX" ? "Phoenix ♥ Kelly" : c.name;
+      grp.appendChild(tx);
+      grp.addEventListener("click", ev => { ev.stopPropagation(); openPop(c.code); });
+      grp.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openPop(c.code); } });
+      cities.appendChild(grp);
+    });
+  }
+  function renderMap(){
+    const pr = T.progress(now(), data);
+    const routes = document.getElementById("routes"); routes.innerHTML = "";
+    LEGS.forEach((leg, i) => {
+      const a = A[leg.from], b = A[leg.to], s = pr.solid[i];
+      if (s < 1) routes.appendChild(el("path", {d: pts2d(T.gcPath(a, b, s, 1, 120)), stroke:"#7a1f1f", "stroke-width":2.6, "stroke-dasharray":"1 7", opacity:.9}));
+      if (s > 0) routes.appendChild(el("path", {d: pts2d(T.gcPath(a, b, 0, s, 120)), stroke:"#c1121f", "stroke-width":4.5}));
+    });
+    const leg = LEGS[pr.leg], a = A[leg.from], b = A[leg.to];
+    let pos, ang = 0;
+    if (pr.mode === "home") pos = T.project(b.lat, b.lon);
+    else if (pr.mode === "ground") pos = T.project(a.lat, a.lon);
+    else {
+      const g = T.gcPoint(a, b, pr.f), g2 = T.gcPoint(a, b, Math.min(1, pr.f + .01));
+      pos = T.project(g.lat, g.lon); const q = T.project(g2.lat, g2.lon);
+      ang = Math.max(-35, Math.min(35, Math.atan2(q.y - pos.y, q.x - pos.x) * 180 / Math.PI));
+    }
+    const lift = pr.mode === "air" ? 0 : -20;    // sits just above the city dot when parked
+    const plane = document.getElementById("plane");
+    plane.setAttribute("transform", "translate(" + pos.x.toFixed(1) + "," + (pos.y + lift).toFixed(1) + ") rotate(" + ang.toFixed(1) + ") scale(1.35)");
+    plane.setAttribute("class", pr.mode === "air" ? "flying" : "parked");
+    const hint = document.getElementById("maphint");
+    const where = pr.mode === "home" ? "Home in Phoenix" : pr.mode === "ground" ? "On the ground in " + a.name :
+      "Flying " + leg.label + " to " + b.name + (!pr.live ? " · position estimated from the schedule" :
+        pr.fixAge === null ? " · position estimated from the flight times" :
+        pr.fixAge <= 10 * 60e3 ? " · live" : " · estimated, last seen " + ago(pr.fixAge) + " ago");
+    hint.textContent = where + " · tap a city for its flights";
+  }
+
+  function ago(msAgo){
+    const m = Math.round(msAgo / 60e3);
+    return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min";
+  }
+
+  // ---------- city pop-up ----------
+  let popCode = null;
+  function stopRow(kind, leg){
+    const d = data[leg.n], tm = T.legTimes(leg, d), st = T.legStatus(leg, d), f = T.liveFlight(d);
+    const here = kind === "dep" ? A[leg.from] : A[leg.to], other = kind === "dep" ? A[leg.to] : A[leg.from];
+    const sched = kind === "dep" ? tm.sOut : tm.sIn, best = kind === "dep" ? tm.dep : tm.arr;
+    const bestKind = kind === "dep" ? tm.depKind : tm.arrKind;
+    let h = '<div class="row"><div class="k">' + (kind === "dep" ? "Departs" : "Arrives") + '</div>' +
+      '<div><b>' + esc(leg.label) + '</b> ' + (kind === "dep" ? "to " : "from ") + esc(other.name) +
+      '<span class="st ' + st.tone + '">' + esc(st.text) + '</span></div>' +
+      '<div>Scheduled ' + esc(T.timeStr(sched, here.tz) + ", " + T.dayStr(sched, here.tz)) + '</div>';
+    if (f){
+      if (best !== sched) h += '<div>' + (bestKind === "actual" ? "Actual " : "Estimated ") + esc(T.timeStr(best, here.tz)) + '</div>';
+      const bits = [];
+      const term = kind === "dep" ? f.terminal_origin : f.terminal_destination, gate = kind === "dep" ? f.gate_origin : f.gate_destination;
+      if (term) bits.push("Terminal " + term); if (gate) bits.push("Gate " + gate);
+      if (kind === "arr" && f.baggage_claim) bits.push("Bags: belt " + f.baggage_claim);
+      if (kind === "dep" && f.aircraft_type) bits.push("Aircraft " + f.aircraft_type);
+      if (bits.length) h += '<div>' + esc(bits.join(" · ")) + '</div>';
+    } else if (inWindow(leg)) {
+      h += '<div class="na"><i>(real-time flight information not available yet)</i></div>';
+    }
+    return h + '</div>';
+  }
+  function popHtml(code){
+    const c = A[code];
+    let h = '<button class="x" aria-label="Close">×</button><h3>' + esc(c.name + " (" + c.code + ")") + '</h3>';
+    LEGS.forEach(l => { if (l.to === code) h += stopRow("arr", l); });
+    LEGS.forEach(l => { if (l.from === code) h += stopRow("dep", l); });
+    return h + '<div class="tz">Times are local ' + esc(c.name) + ' time (' + esc(T.tzName(now(), c.tz)) + ')</div>';
+  }
+  function openPop(code){
+    popCode = code;
+    const pop = document.getElementById("pop"), card = document.getElementById("mapcard"), svg = document.getElementById("map");
+    pop.innerHTML = popHtml(code); pop.hidden = false;
+    pop.querySelector(".x").addEventListener("click", e => { e.stopPropagation(); closePop(); });
+    const c = A[code], p = T.project(c.lat, c.lon), r = svg.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    const sx = r.width / 1000, x = p.x * sx, y = p.y * (r.height / 503);
+    const w = pop.offsetWidth, hgt = pop.offsetHeight;
+    let left = Math.max(0, Math.min(cr.width - w, x - w / 2));
+    let top = y + 18; if (top + hgt > r.height + 40) top = Math.max(-hgt + 30, y - hgt - 18);
+    pop.style.left = left + "px"; pop.style.top = top + "px";
+  }
+  function closePop(){ popCode = null; document.getElementById("pop").hidden = true; }
+  document.addEventListener("click", e => { if (popCode && !document.getElementById("pop").contains(e.target)) closePop(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+
+  // ---------- polling (only inside each leg's 5-hour window) ----------
+  function finished(n){ const f = T.liveFlight(data[n]); return !!(f && (f.actual_in || f.cancelled)); }
+  async function poll(){
+    const src = window.TripSource;
+    if (!src || typeof src.fetchLeg !== "function") return;   // no live source connected: planned times only
+    const t = now();
+    for (const leg of LEGS){
+      if (t < T.windowOpensAt(leg) || finished(leg.n)) continue;
+      const f = T.liveFlight(data[leg.n]);
+      const every = f && f.actual_off && !f.actual_on ? 4 * 60e3 : 5 * 60e3;
+      if (Date.now() - lastFetch[leg.n] < every) continue;
+      lastFetch[leg.n] = Date.now();
+      try { const j = await src.fetchLeg(leg, t); if (j && j.live) data[leg.n] = j; } catch (e) { /* keep last known */ }
+    }
+    renderAll();
+  }
+  function renderAll(){ renderBox(); renderNerd(); renderMap(); if (popCode) openPop(popCode); }
+
+  // Test hook: ?mock=1 loads mock.json (local testing only; the file is not in the zip).
+  async function loadMock(){
+    const mf = qs.get("mock");
+    if (!mf || !/^[\w.-]+\.json$/.test(mf)) return false;
+    try { const m = await (await fetch(mf)).json(); for (const k in m) data[k] = m[k]; return true; } catch (e) { return false; }
+  }
+
+  // Excited beats on arrival, then a calm resting beat (never stops).
+  (function(){
+    const h = document.getElementById("heart"); let beats = 0;
+    h.addEventListener("animationiteration", function on(){ if (++beats >= 3){ h.classList.add("rest"); h.removeEventListener("animationiteration", on); } });
+    setTimeout(() => h.classList.add("rest"), 5000);
+  })();
+  drawStatic();
+  renderAll();
+  tick();
+  loadMock().then(isMock => {
+    renderAll();
+    if (isMock) return;
+    poll();
+    setInterval(poll, 60e3);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+  });
+  setInterval(renderMap, 15e3);   // plane creeps along between updates
+})();
+</script>
+</body>
+</html>
