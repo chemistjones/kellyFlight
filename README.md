@@ -38,4 +38,5 @@ npm test
 
 Netlify builds `main` on every push. On the free plan a private repo may have
 only one Git contributor, so a commit by anyone Netlify doesn't recognize
-fails with "unrecognized Git contributor".
+fails with "unrecognized Git contributor". This repository is public for that
+reason, which is safe because it holds no keys or secrets.
