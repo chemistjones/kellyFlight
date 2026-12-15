@@ -118,15 +118,17 @@
   #photos.arrive .photoart{animation:arrive 1.4s cubic-bezier(.2,.8,.3,1.2) both;transform-box:fill-box;transform-origin:center}
   @keyframes arrive{0%{opacity:0;transform:translateY(-40px) scale(.4) rotate(-25deg)}100%{opacity:1;transform:none}}
   #photos:focus-visible .front{stroke:#c1121f;stroke-width:2.5}
-  .gal{position:fixed;inset:0;z-index:60;background:rgba(26,16,7,.96);color:#f4e6c4;display:flex;flex-direction:column;font:14px/1.4 Georgia,"Times New Roman",serif;touch-action:pan-y}
+  .gal{position:fixed;inset:0;z-index:60;background:#1a1007;color:#f4e6c4;display:flex;flex-direction:column;font:14px/1.4 Georgia,"Times New Roman",serif;touch-action:pan-y}
   .gal .gtop{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px}
   .gal .gcount{font-size:13px;opacity:.8;letter-spacing:.06em}
   .gal button{width:44px;height:44px;border-radius:22px;border:2px solid #6b4a1f;background:#f4e6c4;color:#3b2a14;font:24px/1 Georgia,serif;cursor:pointer}
   .gal .gstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px;user-select:none;-webkit-user-select:none}
-  .gal img{max-width:100%;max-height:100%;object-fit:contain;border:6px solid #efe6d2;border-bottom-width:22px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#efe6d2;-webkit-user-drag:none}
+  /* width/height auto keep the photo's shape, so the cream frame hugs the photo instead of filling the screen. */
+  .gal img{flex:none;width:auto;height:auto;max-width:calc(100% - 12px);max-height:calc(100% - 28px);object-fit:contain;border:6px solid #efe6d2;border-bottom-width:22px;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#efe6d2;-webkit-user-drag:none}
   .gal .gnav{position:absolute;top:50%;transform:translateY(-50%);opacity:.85}
   .gal .gprev{left:calc(8px + env(safe-area-inset-left,0px))}.gal .gnext{right:calc(8px + env(safe-area-inset-right,0px))}
-  .gal .gcap{text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));min-height:3.2em}
+  /* Room under the caption for the host's floating badge (about 56px tall from the bottom edge). */
+  .gal .gcap{text-align:center;padding:10px 16px calc(80px + env(safe-area-inset-bottom,0px));min-height:3.2em;overflow-wrap:anywhere}
   .gal .gc{display:block;font-size:16px;font-style:italic}
   .gal .gt{display:block;font-size:12px;opacity:.7;margin-top:2px}
   .gal .gempty{max-width:300px;text-align:center;opacity:.85}
