@@ -1,0 +1,32 @@
+# One line per photo: file name: caption
+penang-01-little-india-kolam.jpg: A kolam painted on the street in Little India
+penang-02-little-india-temple-steps.jpg: Temple steps in Little India
+penang-03-little-india-hindu-temple.jpg: A colorful Hindu temple in Little India
+penang-04-monkey-beach-boats.jpg: Boats pulled up at Monkey Beach
+penang-05-beach-bar-monkey.jpg: A monkey helping itself at the beach bar
+penang-06-monkey-beach-shade.jpg: Shade and white sand at Monkey Beach
+penang-07-me-at-monkey-beach.jpg: Me at Monkey Beach with a cold drink
+penang-08-jungle.jpg: Thick jungle around Monkey Beach
+penang-09-monkey-beach-swing.jpg: The Monkey Beach sign and a swing
+penang-10-beach-boulder-monkey.jpg: A big boulder and a monkey out for a walk
+penang-11-boulder-close.jpg: Another look at the boulder and its monkey
+penang-12-monkey-beach-wide.jpg: Monkey Beach from end to end
+penang-13-monkey-and-baby.jpg: A mother monkey with her baby
+penang-14-boat-coastline.jpg: Jungle coastline from the boat
+penang-15-boat-back.jpg: Heading back by boat, with the city in the distance
+penang-16-golden-buddha.jpg: A golden Buddha inside the temple
+penang-17-laughing-buddha.jpg: A cheerful Laughing Buddha
+penang-18-standing-buddha.jpg: A towering golden Buddha
+penang-19-old-well.jpg: An old well in a quiet garden
+penang-20-rooster.jpg: A rooster strolling the garden
+penang-21-throne-buddha.jpg: A Buddha on a golden throne
+penang-22-maitreya-buddha.jpg: A marble Maitreya Buddha
+penang-23-nasi-kandar-stall.jpg: The lunch rush at a nasi kandar stall
+penang-24-nasi-kandar-plate.jpg: Nasi kandar: fried chicken and curry over rice
+penang-25-nasi-kandar-ali.jpg: The Nasi Kandar Ali shop
+penang-26-soft-shell-crab-bun.jpg: A soft-shell crab bun and prawn tempura
+penang-27-japanese-dinner.jpg: Japanese dinner with soft-shell crab
+penang-28-hawker-woks.jpg: Hawker cooks at the woks
+penang-29-hawker-dinner.jpg: Hawker dinner: squid with fish balls, and crispy shrimp
+penang-30-char-kway-teow.jpg: Char kway teow with prawns
+penang-31-crispy-shrimp.jpg: Crispy fried shrimp with chili dip
