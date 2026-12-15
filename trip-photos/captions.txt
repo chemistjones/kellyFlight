@@ -1,32 +1,72 @@
 # One line per photo: file name: caption
-penang-01-little-india-kolam.jpg: A kolam painted on the street in Little India
-penang-02-little-india-temple-steps.jpg: Temple steps in Little India
-penang-03-little-india-hindu-temple.jpg: A colorful Hindu temple in Little India
-penang-04-monkey-beach-boats.jpg: Boats pulled up at Monkey Beach
-penang-05-beach-bar-monkey.jpg: A monkey helping itself at the beach bar
-penang-06-monkey-beach-shade.jpg: Shade and white sand at Monkey Beach
-penang-07-me-at-monkey-beach.jpg: Me at Monkey Beach with a cold drink
-penang-08-jungle.jpg: Thick jungle around Monkey Beach
-penang-09-monkey-beach-swing.jpg: The Monkey Beach sign and a swing
-penang-10-beach-boulder-monkey.jpg: A big boulder and a monkey out for a walk
-penang-11-boulder-close.jpg: Another look at the boulder and its monkey
-penang-12-monkey-beach-wide.jpg: Monkey Beach from end to end
-penang-13-monkey-and-baby.jpg: A mother monkey with her baby
-penang-14-boat-coastline.jpg: Jungle coastline from the boat
-penang-15-boat-back.jpg: Heading back by boat, with the city in the distance
-penang-16-golden-buddha.jpg: A golden Buddha inside the temple
-penang-17-laughing-buddha.jpg: A cheerful Laughing Buddha
-penang-18-standing-buddha.jpg: A towering golden Buddha
-penang-19-old-well.jpg: An old well in a quiet garden
-penang-20-rooster.jpg: A rooster strolling the garden
-penang-21-throne-buddha.jpg: A Buddha on a golden throne
-penang-22-maitreya-buddha.jpg: A marble Maitreya Buddha
-penang-23-nasi-kandar-stall.jpg: The lunch rush at a nasi kandar stall
-penang-24-nasi-kandar-plate.jpg: Nasi kandar: fried chicken and curry over rice
-penang-25-nasi-kandar-ali.jpg: The Nasi Kandar Ali shop
-penang-26-soft-shell-crab-bun.jpg: A soft-shell crab bun and prawn tempura
-penang-27-japanese-dinner.jpg: Japanese dinner with soft-shell crab
-penang-28-hawker-woks.jpg: Hawker cooks at the woks
-penang-29-hawker-dinner.jpg: Hawker dinner: squid with fish balls, and crispy shrimp
-penang-30-char-kway-teow.jpg: Char kway teow with prawns
-penang-31-crispy-shrimp.jpg: Crispy fried shrimp with chili dip
+penang-01-rooftop-pool.jpg: The rooftop pool with a view across the water
+penang-02-egg-mayo-sandwich.jpg: A 7-Eleven Japanese egg mayo sandwich
+penang-03-drink-in-a-bag.jpg: Me with a drink in a bag, the local way
+penang-04-char-koay-teow-plate.jpg: A plate of char koay teow
+penang-05-pool-at-night.jpg: The rooftop pool at dusk
+penang-06-squat-toilet.jpg: A squat toilet, part of the adventure
+penang-07-nasi-goreng.jpg: Nasi goreng with satay and fried chicken
+penang-08-george-town-sunset.jpg: Sunset over the water toward George Town
+penang-09-shared-lunch.jpg: A big shared lunch
+penang-10-salted-egg-chips.jpg: Salted egg flavored chips, a local favorite
+penang-11-lightning-strike.jpg: A lightning strike over the water
+penang-12-monitor-lizard.jpg: A monitor lizard sunning on the rocks
+penang-13-kek-lok-si-pond.jpg: The pond and bridge at Kek Lok Si temple
+penang-14-turtle-pond.jpg: Turtles piled up on a rock in the temple pond
+penang-15-carved-stone-wall.jpg: Carved stone walls at Kek Lok Si
+penang-16-golden-guardians.jpg: Golden guardian kings at Kek Lok Si
+penang-17-golden-buddha-hall.jpg: A golden Buddha hall at Kek Lok Si
+penang-18-fresh-coconut.jpg: A fresh coconut to cool off
+penang-19-prawn-noodles.jpg: Noodles with big prawns
+penang-20-crispy-fried-bites.jpg: Crispy fried bites with chili sauce
+penang-21-giant-noodle-bowl.jpg: A coworker lifting noodles from a giant bowl
+penang-22-curry-noodle-bowl.jpg: Digging into a giant bowl of curry noodles
+penang-23-seafood-noodle-soup.jpg: Seafood noodle soup with mussels
+penang-24-scallop-noodle-soup.jpg: Noodle soup with a scallop on top
+penang-25-big-bowl-pose.jpg: Me and coworkers holding up the giant noodle bowl
+penang-26-clan-jetty-boats.jpg: Boats tied up at the Clan Jetties
+penang-27-clan-jetty-alley.jpg: Water running under the Clan Jetty houses
+penang-28-window-kids-mural.jpg: Street art of kids climbing a window
+penang-29-bicycle-mural.jpg: Me and coworkers at the Children on a Bicycle mural
+penang-30-sea-turtle-mural.jpg: A sea turtle mural covering a whole wall
+penang-31-wishing-well.jpg: A wishing well in George Town
+penang-32-wish-ribbon.jpg: My wish ribbon: health and happiness for the Joneses
+penang-33-george-town-rooftops.jpg: George Town rooftops from above
+penang-34-umbrella-lane.jpg: A lane strung with rainbow umbrellas
+penang-35-stone-lion.jpg: A stone lion guarding Khoo Kongsi
+penang-36-carved-window.jpg: A carved round window at Khoo Kongsi
+penang-37-qilin-carving.jpg: A painted qilin carving at Khoo Kongsi
+penang-38-tiger-carving.jpg: A tiger carved in stone at Khoo Kongsi
+penang-39-dragon-pillar.jpg: A dragon pillar at Khoo Kongsi
+penang-40-boy-on-chair-mural.jpg: The Boy on a Chair mural, with a mosque minaret behind
+penang-41-little-india-kolam.jpg: A kolam painted on the street in Little India
+penang-42-little-india-temple-steps.jpg: Temple steps in Little India
+penang-43-little-india-hindu-temple.jpg: A colorful Hindu temple in Little India
+penang-44-monkey-beach-boats.jpg: Boats pulled up at Monkey Beach
+penang-45-beach-bar-monkey.jpg: A monkey helping itself at the beach bar
+penang-46-monkey-beach-shade.jpg: Shade and white sand at Monkey Beach
+penang-47-me-at-monkey-beach.jpg: Me at Monkey Beach with a cold drink
+penang-48-jungle.jpg: Thick jungle around Monkey Beach
+penang-49-monkey-beach-swing.jpg: The Monkey Beach sign and a swing
+penang-50-beach-boulder-monkey.jpg: A big boulder and a monkey out for a walk
+penang-51-boulder-close.jpg: Another look at the boulder and its monkey
+penang-52-monkey-beach-wide.jpg: Monkey Beach from end to end
+penang-53-monkey-and-baby.jpg: A mother monkey with her baby
+penang-54-boat-coastline.jpg: Jungle coastline from the boat
+penang-55-boat-back.jpg: Heading back by boat, with the city in the distance
+penang-56-golden-buddha.jpg: A golden Buddha inside the temple
+penang-57-laughing-buddha.jpg: A cheerful Laughing Buddha
+penang-58-standing-buddha.jpg: A towering golden Buddha
+penang-59-old-well.jpg: An old well in a quiet garden
+penang-60-rooster.jpg: A rooster strolling the garden
+penang-61-throne-buddha.jpg: A Buddha on a golden throne
+penang-62-maitreya-buddha.jpg: A marble Maitreya Buddha
+penang-63-nasi-kandar-stall.jpg: The lunch rush at a nasi kandar stall
+penang-64-nasi-kandar-plate.jpg: Nasi kandar: fried chicken and curry over rice
+penang-65-nasi-kandar-ali.jpg: The Nasi Kandar Ali shop
+penang-66-soft-shell-crab-bun.jpg: A soft-shell crab bun and prawn tempura
+penang-67-japanese-dinner.jpg: Japanese dinner with soft-shell crab
+penang-68-hawker-woks.jpg: Hawker cooks at the woks
+penang-69-hawker-dinner.jpg: Hawker dinner: squid with fish balls, and crispy shrimp
+penang-70-char-kway-teow.jpg: Char kway teow with prawns
+penang-71-crispy-shrimp.jpg: Crispy fried shrimp with chili dip
