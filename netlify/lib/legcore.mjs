@@ -141,7 +141,7 @@ export function statusTtl(leg, f, nowMs) {
 const HARD_ERRORS = /limit|access|key|restricted|subscription|inactive/i;
 
 async function getStatus(leg, nowMs, deps) {
-  const key = `status-${leg.n}`;
+  const key = `status2-${leg.n}`;
   const rec = await deps.store.get(key);
   if (rec && nowMs - rec.at < (HARD_ERRORS.test(rec.error || "") ? 6 * HOUR : statusTtl(leg, rec.flight, nowMs))) return rec;
   if (!deps.key) return rec;
@@ -152,7 +152,7 @@ async function getStatus(leg, nowMs, deps) {
   await deps.store.set(`usage-${month}`, usage);
   const next = { at: nowMs, flight: rec ? rec.flight : null, error: null };
   try {
-    const url = "https://api.aviationstack.com/v1/flights?access_key=" + encodeURIComponent(deps.key) + "&flight_iata=" + leg.iata;
+    const url = "http://api.aviationstack.com/v1/flights?access_key=" + encodeURIComponent(deps.key) + "&flight_iata=" + leg.iata;
     const r = await deps.fetch(url, { headers: { accept: "application/json" } });
     const j = await r.json();
     if (j && j.error) next.error = str(j.error.code || j.error.type || "error", 40);

@@ -116,7 +116,7 @@ function makeDeps({ key = "k", lostOverOcean = false, avsDown = false } = {}) {
     store: { get: async k => (mem.has(k) ? JSON.parse(mem.get(k)) : null), set: async (k, v) => { mem.set(k, JSON.stringify(v)); } },
     fetch: async url => {
       assert.ok(!/AVIATIONSTACK|access_key=k&.*access_key/.test(url));
-      if (url.startsWith("https://api.aviationstack.com/v1/flights?")) {
+      if (url.startsWith("http://api.aviationstack.com/v1/flights?")) {
         calls.avs++;
         if (avsDown) return { ok: true, json: async () => ({ error: { code: "usage_limit_reached" } }) };
         const iata = new URL(url).searchParams.get("flight_iata");
